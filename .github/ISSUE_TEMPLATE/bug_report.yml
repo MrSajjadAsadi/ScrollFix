@@ -1,0 +1,36 @@
+name: Bug Report
+description: Report a bug or unexpected scrolling behavior in ScrollFix
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: ScrollFix Version
+      placeholder: "e.g. v1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows Version
+      placeholder: "e.g. Windows 11 24H2 / Windows 10 22H2"
+    validations:
+      required: true
+  - type: input
+    id: mouse
+    attributes:
+      label: Mouse Model (optional)
+      placeholder: "e.g. Logitech G102, Razer DeathAdder"
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue clearly. Attach an exported CSV event log if helpful.
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Current Filter Settings
+      placeholder: "DebounceMs, ConfirmTicks, DirectionMode, Admin mode (yes/no)"

@@ -1,0 +1,22 @@
+# Build outputs
+*.exe
+*.dll
+*.pdb
+*.tmp
+*.log
+*.csv
+dist/
+
+# Local user config & portable flag
+config.ini
+portable.flag
+
+# Visual Studio / Editor artifacts
+.vs/
+.vscode/
+bin/
+obj/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini

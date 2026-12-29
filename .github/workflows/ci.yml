@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build ScrollFix.exe
+        shell: pwsh
+        run: .\build.ps1
+
+      - name: Compile and run unit tests
+        shell: pwsh
+        run: |
+          $csc = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          & $csc /nologo /target:exe /optimize+ /codepage:65001 `
+            /out:tests\ScrollFilterTests.exe `
+            src\ScrollFilter.cs src\CalibrationEngine.cs src\Settings.cs `
+            src\NativeMethods.cs src\DiagnosticsAndUpdate.cs src\AppInfo.cs `
+            tests\ScrollFilterTests.cs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          .\tests\ScrollFilterTests.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
