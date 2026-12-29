@@ -3,7 +3,7 @@ namespace ScrollFix
     public static class AppInfo
     {
         public const string Name = "ScrollFix";
-        public const string Version = "1.0.0";
+        public const string Version = "2.0.0";
         public const string RepoOwner = "MrSajjadAsadi";
         public const string RepoName = "ScrollFix";
         public const string RepoUrl = "https://github.com/MrSajjadAsadi/ScrollFix";

@@ -19,8 +19,8 @@ namespace ScrollFix
         private Label _lblBody;
         private ProgressBar _progress;
         private Label _lblLive;
-        private Button _btnPrimary;
-        private Button _btnSecondary;
+        private ModernButton _btnPrimary;
+        private ModernButton _btnSecondary;
         private Timer _timer;
 
         private int _stage; // 0=intro, 1=up, 2=down, 3=result
@@ -91,34 +91,35 @@ namespace ScrollFix
 
             RightToLeft rtl = _s.IsRtl ? RightToLeft.Yes : RightToLeft.No;
 
-            Panel card = new Panel();
+            RoundedCard card = new RoundedCard();
             card.Location = new Point(18, 16);
             card.Size = new Size(454, 188);
-            card.BackColor = _theme.Card;
-            card.Paint += delegate(object s, PaintEventArgs e)
-            {
-                using (Pen pen = new Pen(_theme.Border, 1))
-                {
-                    e.Graphics.DrawRectangle(pen, 0, 0, card.Width - 1, card.Height - 1);
-                }
-            };
+            card.CornerRadius = 12f;
+            card.FillColor = _theme.Card;
+            card.BorderColor = _theme.Border;
+            card.ShadowColor = _theme.Shadow;
+            card.DrawAccentTopBar = true;
+            card.AccentStart = _theme.Accent;
+            card.AccentEnd = _theme.Accent2;
             Controls.Add(card);
 
             _lblTitle = new Label();
             _lblTitle.Font = _fontTitle;
             _lblTitle.ForeColor = _theme.Accent;
+            _lblTitle.BackColor = _theme.Card;
             _lblTitle.RightToLeft = rtl;
             _lblTitle.TextAlign = ContentAlignment.MiddleLeft;
-            _lblTitle.Location = new Point(20, 14);
+            _lblTitle.Location = new Point(20, 16);
             _lblTitle.Size = new Size(414, 30);
             card.Controls.Add(_lblTitle);
 
             _lblBody = new Label();
             _lblBody.Font = _fontRegular;
             _lblBody.ForeColor = _theme.TextSecondary;
+            _lblBody.BackColor = _theme.Card;
             _lblBody.RightToLeft = rtl;
             _lblBody.TextAlign = ContentAlignment.TopLeft;
-            _lblBody.Location = new Point(20, 50);
+            _lblBody.Location = new Point(20, 52);
             _lblBody.Size = new Size(414, 86);
             card.Controls.Add(_lblBody);
 
@@ -133,6 +134,7 @@ namespace ScrollFix
             _lblLive = new Label();
             _lblLive.Font = _fontBold;
             _lblLive.ForeColor = _theme.TextPrimary;
+            _lblLive.BackColor = _theme.Card;
             _lblLive.RightToLeft = rtl;
             _lblLive.TextAlign = ContentAlignment.MiddleCenter;
             _lblLive.Location = new Point(20, 152);
@@ -140,25 +142,29 @@ namespace ScrollFix
             _lblLive.Visible = false;
             card.Controls.Add(_lblLive);
 
-            _btnPrimary = new Button();
-            _btnPrimary.FlatStyle = FlatStyle.Flat;
-            _btnPrimary.FlatAppearance.BorderSize = 0;
-            _btnPrimary.BackColor = _theme.Accent;
+            _btnPrimary = new ModernButton();
+            _btnPrimary.UseGradient = true;
+            _btnPrimary.DrawBorder = false;
+            _btnPrimary.FillColor = _theme.Accent;
+            _btnPrimary.FillEndColor = _theme.Accent2;
+            _btnPrimary.HoverFillColor = _theme.AccentHover;
             _btnPrimary.ForeColor = Color.White;
             _btnPrimary.Font = _fontBold;
-            _btnPrimary.Cursor = Cursors.Hand;
+            _btnPrimary.CornerRadius = 9f;
+            _btnPrimary.RightToLeft = rtl;
             _btnPrimary.Size = new Size(188, 38);
             _btnPrimary.Location = new Point(_s.IsRtl ? 284 : 18, 218);
             _btnPrimary.Click += OnPrimaryClicked;
             Controls.Add(_btnPrimary);
 
-            _btnSecondary = new Button();
-            _btnSecondary.FlatStyle = FlatStyle.Flat;
-            _btnSecondary.FlatAppearance.BorderColor = _theme.Border;
-            _btnSecondary.BackColor = _theme.Card;
+            _btnSecondary = new ModernButton();
+            _btnSecondary.FillColor = _theme.Card;
+            _btnSecondary.HoverFillColor = _theme.CardElevated;
+            _btnSecondary.BorderColor = _theme.Border;
             _btnSecondary.ForeColor = _theme.TextSecondary;
             _btnSecondary.Font = _fontRegular;
-            _btnSecondary.Cursor = Cursors.Hand;
+            _btnSecondary.CornerRadius = 9f;
+            _btnSecondary.RightToLeft = rtl;
             _btnSecondary.Size = new Size(150, 38);
             _btnSecondary.Location = new Point(_s.IsRtl ? 18 : 322, 218);
             _btnSecondary.Click += OnSecondaryClicked;

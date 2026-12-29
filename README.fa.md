@@ -1,18 +1,18 @@
 <div dir="rtl">
 
-# ScrollFix — رفع پرش اسکرول (قلتک) ماوس در ویندوز
+# ScrollFix — رفع پرش اسکرول (قلتک) ماوس در ویندوز، لینوکس و مک
 
 [![CI](https://github.com/MrSajjadAsadi/ScrollFix/actions/workflows/ci.yml/badge.svg)](https://github.com/MrSajjadAsadi/ScrollFix/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/MrSajjadAsadi/ScrollFix?color=0d9488)](https://github.com/MrSajjadAsadi/ScrollFix/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**ScrollFix** یک نرم‌افزار بسیار سبک، متن‌باز و بدون نیاز به نصب برای ویندوز ۱۰ و ۱۱ است که مشکل پرش بالا/پایین قلتک ماوس (ناشی از فرسودگی یا گردوغبار انکودر ماوس) را به‌صورت نرم‌افزاری برطرف می‌کند.
+**ScrollFix** یک ابزار بسیار سبک، متن‌باز و بدون نیاز به نصب برای **Windows، Linux و macOS** است که مشکل پرش بالا/پایین قلتک ماوس (ناشی از فرسودگی یا گردوغبار انکودر ماوس) را در لحظه برطرف می‌کند.
 
 > **[English README](README.md)**
 
 ---
 
-## تصاویر برنامه
+## تصاویر نسخه جدید (Windows v2.0 — ظاهر مدرن)
 
 | فارسی (RTL) — تم روشن | انگلیسی (LTR) — تم تاریک |
 | :---: | :---: |
@@ -20,54 +20,49 @@
 
 ---
 
-## امکانات
+## دانلود نسخه‌ها
 
-- **فیلتر بدون تأخیر و ضدپرش (`WH_MOUSE_LL`):** رویدادهای هم‌جهت بدون تأخیر عبور می‌کنند و تیک‌های معکوس ناخواسته حذف می‌شوند.
-- **پشتیبانی از اسکرول دقیق (High-Res) و اسکرول افقی (اختیاری).**
-- **کالیبراسیون خودکار (Auto-Calibration):** در دو مرحله ۵ ثانیه‌ای، درصد پرش و تأخیر انکودر ماوس را اندازه می‌گیرد و بهترین تنظیمات را پیشنهاد و اعمال می‌کند.
-- **دوزبانه واقعی (فارسی RTL / انگلیسی LTR):** تغییر فوری با یک کلیک (`EN` / `فا`).
-- **تم روشن / تاریک / هماهنگ با ویندوز** به‌همراه تایتل‌بار تاریک بومی ویندوز.
-- **میانبر سراسری (Global Hotkey):** توقف/فعال‌سازی سریع از همه جا (پیش‌فرض `Ctrl+Alt+S`، قابل تغییر).
-- **استثنای برنامه‌ها (Per-App Exclusions):** توقف خودکار فیلتر هنگام کار با برنامه‌ها یا بازی‌های انتخاب‌شده.
-- **نمودار زنده ۶۰ ثانیه اخیر، لاگ رنگی لحظه‌ای، ناحیه تست اسکرول و خروجی CSV.**
-- **حالت قابل‌حمل (Portable Mode)** برای ذخیره `config.ini` کنار فایل `.exe`.
-- **اجرا همراه با ویندوز** (معمولی از طریق Registry یا با دسترسی Admin از طریق Task Scheduler).
-- **بررسی دستی آپدیت از GitHub Releases** (بدون تله‌متری و بدون اتصال پس‌زمینه).
-- **بازنصب خودکار هوک ماوس** پس از Sleep/Resume ویندوز.
+از بخش **[GitHub Releases](https://github.com/MrSajjadAsadi/ScrollFix/releases)** نسخه سیستم‌عامل خود را دانلود کنید:
+
+| سیستم‌عامل | فایل دانلودی | موتور فنی | ویژگی‌ها |
+| --- | --- | --- | --- |
+| **Windows 10/11** | `ScrollFix.exe` (حدود ۱۳۴ KB) | `WH_MOUSE_LL` + Fluent Bento UI | کارت‌های گرد مدرن، کلید کشویی انیمیشن‌دار، گیج دایره‌ای سپر ضدپرش، اسلایدر گرادیانت، کالیبراسیون خودکار، دوزبانه FA/EN، تم روشن/تاریک/خودکار، میانبر سراسری، استثنای برنامه‌ها، خروجی CSV و حالت Portable |
+| **Linux (Wayland و X11)** | `ScrollFix-linux-x86_64.tar.gz` | C بومی (`evdev` + `uinput`) | سازگار با Wayland و X11، پشتیبانی از `REL_WHEEL_HI_RES`، فایل `udev` و سرویس `systemd` |
+| **macOS** | `ScrollFix-macos.zip` | AppKit بومی + `CGEventTap` | برنامه Menu Bar (`ScrollFix.app`) + نسخه CLI، نادیده‌گرفتن خودکار ترک‌پد و Magic Mouse |
 
 ---
 
-## دانلود و اجرا
+## راهنمای هر پلتفرم
 
-1. آخرین نسخه `ScrollFix.exe` را از بخش **[GitHub Releases](https://github.com/MrSajjadAsadi/ScrollFix/releases)** دانلود کنید.
-2. روی فایل `ScrollFix.exe` دوبار کلیک کنید؛ هیچ نصب یا پیش‌نیازی لازم نیست.
-3. می‌توانید از **«کالیبراسیون خودکار»** استفاده کنید یا در کادر **«ناحیه تست اسکرول»** تنظیمات را به دلخواه تنظیم نمایید.
-
-با بستن پنجره، برنامه کنار ساعت ویندوز فعال می‌ماند.
-
-### نکته درباره برنامه‌های Administrator
-به دلیل محدودیت امنیتی UIPI ویندوز، اگر در برنامه‌های بازشده با دسترسی مدیر (مثل Task Manager یا ترمینال Admin) هنوز پرش داشتید، `ScrollFix.exe` را با `Run as administrator` اجرا کنید یا گزینه **«اجرا با دسترسی Admin (Task)»** را فعال کنید.
+- **ویندوز:** فایل `ScrollFix.exe` را مستقیم اجرا کنید؛ هیچ نصبی لازم نیست. برای برنامه‌های بازشده با دسترسی مدیر، با `Run as administrator` اجرا کنید.
+- **لینوکس:** راهنمای نصب بدون `sudo` و فعال‌سازی سرویس پس‌زمینه در **[linux/README.md](linux/README.md)**.
+- **مک:** راهنمای مجوز Accessibility و اجرای `ScrollFix.app` در **[macos/README.md](macos/README.md)**.
 
 ---
 
 ## ساخت از سورس (Build)
 
-هیچ ابزار جانبی یا Visual Studio نیاز نیست؛ با کامپایلر داخلی ویندوز (`csc.exe`) ساخته می‌شود:
-
 </div>
 
 ```powershell
+# Windows
 .\build.ps1
 ```
 
-<div dir="rtl">
+```bash
+# Linux
+cd linux && make && make test
 
-یا روی فایل `build.bat` دوبار کلیک کنید.
+# macOS
+cd macos && make && make test
+```
+
+<div dir="rtl">
 
 ---
 
 ## مجوز و مشارکت
 
-این پروژه تحت مجوز **[MIT](LICENSE)** منتشر شده است. گزارش باگ، پیشنهاد ویژگی و Pull Request با کمال میل پذیرفته می‌شود؛ لطفاً فایل [CONTRIBUTING.md](CONTRIBUTING.md) را ببینید.
+این پروژه تحت مجوز **[MIT](LICENSE)** منتشر شده است. راهنمای مشارکت در [CONTRIBUTING.md](CONTRIBUTING.md).
 
 </div>

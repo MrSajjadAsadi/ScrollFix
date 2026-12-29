@@ -2,19 +2,29 @@
 
 All notable changes to **ScrollFix** are documented in this file.
 
+## [2.0.0] - 2026-12-29
+
+### Added
+- **Modern Fluent Bento Windows UI (`v2.0`):**
+  - Custom rounded elevated cards (`RoundedCard`) with teal→cyan gradient accent bar and Windows 11 DWM rounded window corners (`DWMWA_WINDOW_CORNER_PREFERENCE`).
+  - Animated pill toggle switch (`ModernToggleSwitch`), custom gradient range slider (`ModernSlider`), segmented preset and theme controls (`SegmentedControl`), status pill with colored dot (`BadgePill`), circular **Live Bounce Shield** gauge (`ShieldGauge`), and sleek 60s `AreaSparkline` with real colored legend dots.
+  - Native dark scrollbars (`DarkMode_Explorer`) in Dark Mode and pill-badge event tags (`OK`, `BLK`, `REV`, `EXC`, `INJ`).
+  - Updated `CalibrationForm` and `ExclusionsForm` dialogs with rounded cards and gradient modern buttons.
+  - Clickable GitHub link and cross-platform indicator in the footer.
+- **Native Linux Edition (`linux/`):**
+  - Zero-dependency C daemon using Linux `evdev` + `uinput` (works on **both Wayland and X11**).
+  - Supports standard `REL_WHEEL` and high-resolution `REL_WHEEL_HI_RES` without double-counting frames.
+  - Includes `--list`, `--device`, `--debounce`, `--confirm`, `--mode`, `--horizontal`, `--verbose`, `udev` rule, `systemd --user` service, and `Makefile`.
+- **Native macOS Edition (`macos/`):**
+  - Native Objective-C AppKit Menu Bar app (`ScrollFix.app`) with template icon, presets, direction/threshold submenus, stats, and Accessibility permission helper.
+  - Native `CGEventTap` CLI daemon (`scrollfix`) that automatically skips continuous Trackpad / Magic Mouse gestures.
+- **Shared Cross-Platform C99 Core (`cross-platform/`):**
+  - Header-only `scrollfix_filter.h` and standalone C unit test suite `test_filter.c`.
+- **Multi-OS GitHub Actions CI & Automated Releases:**
+  - Builds and tests on `windows-latest`, `ubuntu-latest`, and `macos-latest`.
+  - Tag releases automatically publish `ScrollFix.exe`, `ScrollFix-linux-x86_64.tar.gz`, `ScrollFix-macos.zip`, and unified `SHA256SUMS.txt`.
+
 ## [1.0.0] - 2026-12-29
 
 ### Added
-- Low-level mouse wheel reverse-bounce filter (`WH_MOUSE_LL`) with zero-allocation, lock-free design.
-- Support for standard and high-resolution (fractional delta) scroll wheels and optional horizontal wheel filtering.
-- Configurable debounce window (`20–1000 ms`), quick presets (`120 / 180 / 300 / 450 ms`), direction protection (`Both`, `Protect Up`, `Protect Down`), and reversal confirmation threshold (`Strict` or `2–4` consecutive ticks).
-- **Auto-Calibration Wizard** to measure wheel bounce rate, cluster length, and P95 delay and apply recommended settings.
-- **Bilingual UI** with instant live switching between **Persian (`fa`, RTL)** (default) and **English (`en`, LTR)**.
-- **Light / Dark / System theme** support including native Windows 10/11 dark title bar.
-- **Global hotkey** toggle (default `Ctrl+Alt+S`, customizable key).
-- **Per-app exclusions** dialog to automatically pause filtering when selected apps/games are active.
-- **60-second live activity sparkline**, live color-coded wheel event monitor, built-in scroll test area, and **CSV session export**.
-- **Portable mode** (`portable.flag` / `config.ini` beside `ScrollFix.exe`), normal startup (`HKCU\...\Run`), and optional **Admin startup** via Task Scheduler.
-- Manual **Check for Updates** against GitHub Releases (no telemetry, no background network calls).
-- Automatic mouse hook reinstallation after Windows sleep/resume.
-- GitHub Actions CI (`windows-latest`) and automated tag-triggered GitHub Release builds with SHA256 checksums.
+- Initial open-source Windows release with `WH_MOUSE_LL` anti-bounce filtering, auto-calibration wizard, bilingual FA/EN UI, Light/Dark/System themes, global hotkey, per-app exclusions, sparkline, CSV export, portable mode, and optional Admin startup task.

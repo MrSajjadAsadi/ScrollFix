@@ -89,7 +89,7 @@ namespace ScrollFix
             };
             Controls.Add(_txtProcess);
 
-            Button btnAdd = MakeButton(_s.ExcAddBtn, true, _s.IsRtl ? 18 : 406, 43, 96, 28);
+            ModernButton btnAdd = MakeButton(_s.ExcAddBtn, true, _s.IsRtl ? 18 : 406, 43, 96, 28);
             btnAdd.Click += delegate { AddFromTextBox(); };
             Controls.Add(btnAdd);
 
@@ -136,7 +136,7 @@ namespace ScrollFix
             };
             Controls.Add(_lstRunning);
 
-            Button btnRemove = MakeButton(_s.ExcRemoveBtn, false, _s.IsRtl ? 380 : 18, 302, 122, 30);
+            ModernButton btnRemove = MakeButton(_s.ExcRemoveBtn, false, _s.IsRtl ? 380 : 18, 302, 122, 30);
             btnRemove.Click += delegate
             {
                 if (_lstExcluded.SelectedItem is string)
@@ -147,7 +147,7 @@ namespace ScrollFix
             };
             Controls.Add(btnRemove);
 
-            Button btnClear = MakeButton(_s.ExcClearBtn, false, _s.IsRtl ? 268 : 146, 302, 106, 30);
+            ModernButton btnClear = MakeButton(_s.ExcClearBtn, false, _s.IsRtl ? 268 : 146, 302, 106, 30);
             btnClear.Click += delegate
             {
                 _excluded.Clear();
@@ -155,11 +155,11 @@ namespace ScrollFix
             };
             Controls.Add(btnClear);
 
-            Button btnRefresh = MakeButton(_s.ExcRefreshBtn, false, _s.IsRtl ? 18 : 268, 302, 122, 30);
+            ModernButton btnRefresh = MakeButton(_s.ExcRefreshBtn, false, _s.IsRtl ? 18 : 268, 302, 122, 30);
             btnRefresh.Click += delegate { ReloadRunning(); };
             Controls.Add(btnRefresh);
 
-            Button btnDone = MakeButton(_s.ExcDoneBtn, true, _s.IsRtl ? 18 : 390, 342, 112, 32);
+            ModernButton btnDone = MakeButton(_s.ExcDoneBtn, true, _s.IsRtl ? 18 : 390, 342, 112, 32);
             btnDone.Click += delegate
             {
                 DialogResult = DialogResult.OK;
@@ -168,17 +168,20 @@ namespace ScrollFix
             Controls.Add(btnDone);
         }
 
-        private Button MakeButton(string text, bool primary, int x, int y, int w, int h)
+        private ModernButton MakeButton(string text, bool primary, int x, int y, int w, int h)
         {
-            Button b = new Button();
+            ModernButton b = new ModernButton();
             b.Text = text;
-            b.FlatStyle = FlatStyle.Flat;
-            b.FlatAppearance.BorderSize = primary ? 0 : 1;
-            b.FlatAppearance.BorderColor = _theme.Border;
-            b.BackColor = primary ? _theme.Accent : _theme.Card;
+            b.CornerRadius = 8f;
+            b.UseGradient = primary;
+            b.DrawBorder = !primary;
+            b.FillColor = primary ? _theme.Accent : _theme.Card;
+            b.FillEndColor = _theme.Accent2;
+            b.HoverFillColor = primary ? _theme.AccentHover : _theme.CardElevated;
+            b.BorderColor = _theme.Border;
             b.ForeColor = primary ? Color.White : _theme.TextSecondary;
             b.Font = primary ? _fontBold : _fontRegular;
-            b.Cursor = Cursors.Hand;
+            b.RightToLeft = _s.IsRtl ? RightToLeft.Yes : RightToLeft.No;
             b.Location = new Point(x, y);
             b.Size = new Size(w, h);
             return b;

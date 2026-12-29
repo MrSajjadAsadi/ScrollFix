@@ -3,15 +3,15 @@
 [![CI](https://github.com/MrSajjadAsadi/ScrollFix/actions/workflows/ci.yml/badge.svg)](https://github.com/MrSajjadAsadi/ScrollFix/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/MrSajjadAsadi/ScrollFix?color=0d9488)](https://github.com/MrSajjadAsadi/ScrollFix/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platform: Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078d4.svg)](#requirements)
+[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS-06b6d4.svg)](#downloads)
 
-**ScrollFix** is a tiny, zero-dependency, open-source Windows system tray utility that eliminates erratic reverse-scroll jumps caused by worn or dusty mouse wheel encoders.
+**ScrollFix** is a tiny, zero-dependency, cross-platform open-source utility for **Windows**, **Linux**, and **macOS** that eliminates erratic reverse-scroll jumps caused by worn or dusty mouse wheel encoders.
 
 > **[نسخه فارسی راهنما (Persian README)](README.fa.md)**
 
 ---
 
-## Screenshots
+## Screenshots (Windows v2.0 Fluent Bento UI)
 
 | Persian (RTL) — Light | English (LTR) — Dark |
 | :---: | :---: |
@@ -19,65 +19,55 @@
 
 ---
 
-## Features
+## Downloads
 
-- **Zero-delay anti-bounce filter (`WH_MOUSE_LL`):** Forward scroll events pass through instantly; spurious opposite-direction bounce ticks inside a configurable window are swallowed. Zero heap allocations and lock-free design inside the low-level mouse hook.
-- **High-resolution wheel & horizontal support:** Tracks cumulative wheel deltas relative to standard `WHEEL_DELTA = 120`, with optional horizontal wheel filtering (`WM_MOUSEHWHEEL`).
-- **Auto-Calibration Wizard:** Two 5-second scroll tests measure your encoder's bounce rate, consecutive glitch cluster length, and P95 delay, then recommend and apply optimal settings.
-- **Bilingual UI (Persian RTL / English LTR):** Switch live with one click (`EN` / `فا`), defaulting to Persian.
-- **Light / Dark / System Theme:** Adapts to Windows 10/11 accent/theme preferences, including native dark title bar (`DWMWA_USE_IMMERSIVE_DARK_MODE`).
-- **Global Hotkey Toggle:** Pause/resume from anywhere (default `Ctrl+Alt+S`, customizable key).
-- **Per-App Exclusions:** Automatically pause filtering when selected apps or games are in the foreground (e.g., `cs2`, `blender`).
-- **Live Diagnostics & CSV Export:** Real-time color-coded event log (`OK`, `BLK`, `REV`, `EXC`, `INJ`), 60-second rolling sparkline chart, built-in scroll test playground, and CSV session export.
-- **Portable Mode & Startup Options:** Store `config.ini` beside `ScrollFix.exe` (via `portable.flag`), enable regular startup (`HKCU\...\Run`), or opt into elevated startup via Task Scheduler.
-- **Manual Update Check:** Optional one-click check against GitHub Releases. No telemetry, no background network traffic.
-- **Sleep/Resume Recovery:** Automatically reinstalls the mouse hook after Windows wakes from sleep.
+Grab the latest release from **[GitHub Releases](https://github.com/MrSajjadAsadi/ScrollFix/releases)** (with verified `SHA256SUMS.txt`):
 
----
-
-## Download & Run
-
-1. Download the latest `ScrollFix.exe` from **[GitHub Releases](https://github.com/MrSajjadAsadi/ScrollFix/releases)** (verify optionally with the attached `SHA256` checksum).
-2. Double-click `ScrollFix.exe`. No installer or external runtime is required.
-3. Scroll inside the built-in test area or run **Auto-Calibrate** to tune the filter for your mouse.
-
-Closing the window keeps ScrollFix active in the Windows system tray. Pass `--minimized` (or `-m`) to launch directly to the tray.
-
-### Requirements
-- Windows 10 or Windows 11 (uses preinstalled .NET Framework 4.x)
-
----
-
-## Recommended Settings Guide
-
-| Symptom | Suggested `DebounceMs` | Reversal Threshold | Direction Mode |
+| Platform | Package | Engine | Highlights |
 | --- | --- | --- | --- |
-| Occasional single jump | `120–180 ms` | `2 consecutive ticks` | Both |
-| Frequent bouncing while scrolling | `220–300 ms` | `2 consecutive ticks` | Both (or Up/Down only) |
-| Severe double/triple reverse bursts | `350–500 ms` | `Strict (time window only)` | Both (or Up/Down only) |
+| **Windows 10/11** | `ScrollFix.exe` (~134 KB) | `WH_MOUSE_LL` + Fluent Bento UI | Animated toggle, shield gauge, auto-calibration, FA/EN, Light/Dark, hotkeys, per-app exclusions, CSV export, portable mode |
+| **Linux (Wayland & X11)** | `ScrollFix-linux-x86_64.tar.gz` | Native C `evdev` + `uinput` | Works on Wayland & X11, hi-res wheel support (`REL_WHEEL_HI_RES`), `udev` rule, `systemd --user` service |
+| **macOS** | `ScrollFix-macos.zip` | Native AppKit + `CGEventTap` | `ScrollFix.app` Menu Bar icon + CLI daemon, auto-skips Trackpad/Magic Mouse continuous gestures |
 
-> **Elevated windows (Task Manager, Admin Terminal):** Due to Windows UIPI, a standard-privilege hook may not filter input sent to Administrator windows. Run ScrollFix as administrator or enable **Admin startup (Task)** if needed.
+---
+
+## Core Features
+
+- **Zero-delay anti-bounce filtering:** Forward ticks pass through instantaneously; spurious opposite-direction bounce ticks within the configurable debounce window (`20–1000 ms`) are dropped.
+- **High-resolution wheel support:** Accumulates deltas relative to standard `WHEEL_DELTA = 120` (plus `REL_WHEEL_HI_RES` on Linux).
+- **Direction & reversal modes:** Protect `Both`, `UP only`, or `DOWN only`, and choose `Strict (time only)` or `2–6` consecutive opposite notches for intentional reversals.
+- **Modern Windows v2.0 Dashboard:** Rounded bento cards, teal→cyan accent top bar, animated pill toggle switch, circular live bounce shield gauge, custom gradient slider, segmented presets & theme switcher, 60s sparkline chart, dark scrollbars, and rounded pill-badge event log.
+- **Auto-Calibration Wizard (Windows):** Measures your wheel's bounce rate, consecutive glitch cluster size, and P95 delay in two 5-second tests and applies optimal settings automatically.
+- **Bilingual (Persian RTL / English LTR):** Switch live with one click (`EN` / `فا`).
+- **Privacy first:** Zero telemetry, zero background network calls (manual update check only).
+
+---
+
+## Platform Guides
+
+- **Windows:** Double-click `ScrollFix.exe` (no installer needed). Run as administrator if filtering input to elevated apps.
+- **Linux:** See **[linux/README.md](linux/README.md)** for `udev` setup, Wayland/X11 usage, and `systemd --user` service installation.
+- **macOS:** See **[macos/README.md](macos/README.md)** for `ScrollFix.app`, Accessibility permissions, and CLI flags.
 
 ---
 
 ## Build from Source
 
-No Visual Studio or NuGet restore is needed — ScrollFix builds with Windows' built-in `csc.exe`:
-
+### Windows
 ```powershell
-# Build ScrollFix.exe (with embedded multi-size app.ico)
 .\build.ps1
+```
+(Uses Windows' built-in .NET Framework `csc.exe` — zero NuGet or Visual Studio required.)
 
-# Compile and run unit tests
-$csc = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-& $csc /nologo /target:exe /optimize+ /codepage:65001 /out:tests\ScrollFilterTests.exe `
-  src\ScrollFilter.cs src\CalibrationEngine.cs src\Settings.cs `
-  src\NativeMethods.cs src\DiagnosticsAndUpdate.cs src\AppInfo.cs `
-  tests\ScrollFilterTests.cs
-.\tests\ScrollFilterTests.exe
+### Linux
+```bash
+cd linux && make && make test
 ```
 
-You can also double-click `build.bat`.
+### macOS
+```bash
+cd macos && make && make test
+```
 
 ---
 
@@ -85,38 +75,19 @@ You can also double-click `build.bat`.
 
 ```text
 ScrollFix/
-├── src/
-│   ├── AppInfo.cs                # Version & GitHub repo metadata
-│   ├── AssemblyInfo.cs           # Win32 EXE version & copyright metadata
-│   ├── CalibrationEngine.cs      # Bounce rate, cluster & P95 delay analyzer
-│   ├── CalibrationForm.cs        # Two-step auto-calibration wizard dialog
-│   ├── DiagnosticsAndUpdate.cs   # CSV session logger & manual GitHub update check
-│   ├── ExclusionsForm.cs         # Per-app exclusion manager dialog
-│   ├── IconGenerator.cs          # Dynamic active/paused tray & window icons
-│   ├── Localization.cs           # Persian (RTL) & English (LTR) string tables
-│   ├── MainForm.cs               # Main UI, live sparkline, monitor & test lab
-│   ├── MouseHook.cs              # WH_MOUSE_LL hook with sleep/resume reinstall
-│   ├── NativeMethods.cs          # Win32 P/Invoke declarations & DWM dark mode
-│   ├── Program.cs                # Single-instance entry point & DPI awareness
-│   ├── ScrollFilter.cs           # Lock-free, zero-allocation filter core
-│   ├── Settings.cs               # INI config, portable mode & startup helpers
-│   ├── SystemHelpers.cs          # Global hotkey host & foreground process monitor
-│   ├── ThemeManager.cs           # Light, Dark & System palettes
-│   └── TrayApp.cs                # System tray icon, menu & background monitor
-├── tests/
-│   └── ScrollFilterTests.cs      # Standalone unit test suite
-├── .github/                      # Issue/PR templates & CI/Release workflows
-├── docs/screenshots/             # README screenshots
-├── build.ps1 / build.bat         # Zero-dependency build scripts
-├── CONTRIBUTING.md
-├── CHANGELOG.md
-└── LICENSE                       # MIT License
+├── src/                  # Windows v2.0 Fluent Bento app (C# / WinForms / WH_MOUSE_LL)
+├── tests/                # Windows unit test suite (119 assertions)
+├── cross-platform/       # Shared zero-dependency C99 filter core + unit tests
+├── linux/                # Linux evdev/uinput daemon, udev rule, systemd unit & Makefile
+├── macos/                # macOS AppKit Menu Bar app, CGEventTap CLI, Info.plist & Makefile
+├── .github/workflows/    # Multi-OS CI (Windows, Linux, macOS) & automated Release builds
+└── docs/screenshots/     # Real UI screenshots (FA/EN, Light/Dark)
 ```
 
 ---
 
 ## Contributing & License
 
-Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 Released under the **[MIT License](LICENSE)** — Copyright (c) 2026 [MrSajjadAsadi](https://github.com/MrSajjadAsadi).

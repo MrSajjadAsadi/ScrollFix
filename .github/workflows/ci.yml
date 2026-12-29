@@ -7,7 +7,8 @@ on:
     branches: [ main ]
 
 jobs:
-  build-and-test:
+  windows:
+    name: Windows (build & tests)
     runs-on: windows-latest
     steps:
       - name: Checkout repository
@@ -29,3 +30,25 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           .\tests\ScrollFilterTests.exe
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  linux:
+    name: Linux (build & tests)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build scrollfix & run C filter tests
+        run: |
+          make -C linux all test
+
+  macos:
+    name: macOS (CLI, Menu Bar App & tests)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build ScrollFix.app, CLI & run C filter tests
+        run: |
+          make -C macos all test
